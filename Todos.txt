@@ -1,0 +1,22 @@
+TODO : working prototype (1 level, 1 npc , 1 player, colision, GUI inventory + ToColect,
+                          colision, colect, spawn npc)
+
+done : check colision with wall
+
+done : check colision with player
+
+done : GUI inventory + NextToColect
+
+done : colect
+
+done : update score + timer + pdv
+
+TODO : fix change dir when colision with wall 
+                          
+TODO : init git repo with prototype
+
+TODO : build .exe and .app
+
+TODO : publish on itchio
+
+TODO : features graphics, audio, sfx

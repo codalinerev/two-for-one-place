@@ -1,0 +1,8 @@
+.venv/
+.DS_Store
+.vscode/
+animations.lua
+hero.lua
+GUI.lua
+end.lua
+animation.lua
