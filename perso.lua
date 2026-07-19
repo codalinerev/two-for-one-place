@@ -37,10 +37,11 @@ function perso.newPerso(name, x, y, image)
         love.graphics.print("perso update " , 150, 200, 0, 3, 3)
         p:Move()
         -- check colision/proxi with wall
-        if p.x < minX then Colision(p, "left wall") p.dir = math.pi + 2 * p.dir
-            elseif p.x > maxX then Colision(p, "right wall") p.dir = math.pi - 2 * p.dir
-            elseif p.y < minY then Colision(p, "up wall") p.dir = math.pi + p.dir
-            elseif p.y > maxY then Colision(p, "bottom wall") p.dir = math.pi + p.dir
+        if p.x < minX then Colision(p, "left wall") p.dir = math.pi -  p.dir
+            elseif p.x > maxX then Colision(p, "right wall") p.dir =  math.pi - p.dir
+            elseif p.y < minY then Colision(p, "up wall") p.dir =  p.dir - math.pi
+            elseif p.y > maxY then Colision(p, "bottom wall") p.dir = math.pi * 2 - p.dir
+                message2 = "perso "..p.name.." angle "..p.dir
         end
         -- check colision with other perso
         -- check colision/proxi with other perso/player
@@ -48,7 +49,7 @@ function perso.newPerso(name, x, y, image)
 
     function Colision(p, text)
         message2 = "BOOM! "..p.name.." colision with "..text
-        p.speed = 0
+        --p.speed = 0
     end
 
     function Dist(p1, p2) -- dist au carré pour simplicité
@@ -67,8 +68,8 @@ function perso.newPerso(name, x, y, image)
     end
 
     function p:Move()
-        self.x = self.x + self.speed
-        self.y = self.y + self.speed * math.tan(self.dir)
+        self.x = self.x + self.speed * math.cos(self.dir)
+        self.y = self.y + self.speed * math.sin(self.dir)
     end
 
     --table.insert(persos, p) 

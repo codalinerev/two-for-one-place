@@ -64,20 +64,25 @@ function game.Init() --622, 250
     --table.insert(persos, Boy) 
     message2 = "perso Boy insert in persos"  
     Pink = perso.newPerso("Pink", 140, 100, pinkie)
-    Pink.dir = 1.3
-    Pink.speed = 0.2
+    Pink.dir = 0.5
+    Pink.speed = 0.7
     table.insert(persos, Pink) 
     Green = perso.newPerso("Green", 200, 100, green)
-    Green.dir = 0 --2
-    Green.speed = 0.1
+    Green.dir = 1 --2
+    Green.speed = 0.9
     table.insert(persos, Green)
     Cask = perso.newPerso("Cask", 220, 250, cask)
-    Cask.dir = 0 --3
-    Cask.speed = 0.2
+    Cask.dir = 0.5 --3
+    Cask.speed = 0.9
     table.insert(persos, Cask) 
     message2 = "perso Pink insert in persos dir:"..Pink.dir
+    Red = perso.newPerso("Red", 290, 400, red)
+    Red.dir = 0.9
+    Red.speed = 0.2
+    table.insert(persos, Red)
+
     message2 = test
-    n = math.random(1,3)
+    n = math.random(1,4)
     ToColect = persos[n]
     
     love.graphics.print("to colect"..ToColect.name, 510, 140, 0, 1, 1)
@@ -114,7 +119,7 @@ function game.update()
         end
         for _, p1 in ipairs (persos) do
             if p.name == p1.name then a = "ddd"
-            elseif Dist(p, p1) < 10 then Colision (p, " perso "..p1.name)
+            elseif Dist(p, p1) < 900 then Colision (p, " perso "..p1.name)
             end
         end
     end
@@ -138,16 +143,11 @@ function game.update()
 
 end
 
-function game.draw()
-    
-    
-    --love.graphics.print("Boy drawn - game" , 20, 100, 0, 3, 3)
-    --love.graphics.draw(Boy.image, Boy.x, Boy.y)
+function game.draw()    
     Boy:draw()
     for _, p in ipairs(persos) do
         p:draw()
     end
-    --love.graphics.print(message2, 520, 540, 0, 1, 1)
 
 end
 
@@ -165,13 +165,5 @@ function love.keyboard.keypressed(key)
         message = "space pressed"
     end
 end
-
-
-
-
-
-
-
-
 
 return game
