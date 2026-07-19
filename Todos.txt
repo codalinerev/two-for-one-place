@@ -1,4 +1,4 @@
-TODO : working prototype (1 level, 1 npc , 1 player, colision, GUI inventory + ToColect,
+done : working prototype (1 level, 1 npc , 1 player, colision, GUI inventory + ToColect,
                           colision, colect, spawn npc)
 
 done : check colision with wall
@@ -15,12 +15,14 @@ done : init git repo with prototype
 
 done : fix change dir when colision with wall 
 
+done: scenes start, game, game over
+
+done : condition game over
+
 TODO : colision between persos sfx
 
 TODO : sfx colect
                           
-TODO : condition game over
-
 TODO : build .exe and .app
 
 TODO : publish on itchio

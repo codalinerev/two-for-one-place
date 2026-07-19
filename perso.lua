@@ -26,7 +26,7 @@ function perso.newPerso(name, x, y, image)
     p.images = {}
     p.dir = 1
     p.speed = 0.1
-    p.damage = 1
+    p.damage = 10
     p.state = "Move" --later: Idle, Stay, Run, Sleep, Think, Dance :) 
     
     --p.currentImage = p.images[1]

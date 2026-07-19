@@ -1,10 +1,6 @@
 local game = {}
 
-hero = require("hero")
-pdv = 100
 perso = require("perso")
-persos = {} --perso.persos
-
 message = "message1"
 message2 = "message2"
 cask = love.graphics.newImage("assets/graphics/cask.png")
@@ -13,11 +9,7 @@ green = love.graphics.newImage("assets/graphics/green.png")
 pinkie = love.graphics.newImage("assets/graphics/pinkie.png")
 red = love.graphics.newImage("assets/graphics/redrect.png")
 imageBoy = love.graphics.newImage("assets/graphics/boy1.png")
-colected = 0
-dx , dy = 0, 0
-a = ""
-score = 0
-ToColect = {}
+
 
 
 --message = "HELLO!"
@@ -54,26 +46,33 @@ end
 
 
 function game.Init() --622, 250
+    colected = 0
+    dx , dy = 0, 0
+    a = ""
+    score = 0
+    ToColect = {}
+    pdv = 100
+    persos = {}
 
-    love.graphics.setColor(0.8, 0.5, 0.8)
-    message = "game loaded"
-    love.graphics.print(message, 50, 100, 0, 3, 3)
+    --love.graphics.setColor(0.8, 0.5, 0.8)
+    --message = "game loaded"
+    --love.graphics.print(message, 50, 100, 0, 3, 3)
     -- create perso Boy
     Boy = perso.newPerso("Boy", 200, 200, imageBoy)
     Boy.speed = 0
     --table.insert(persos, Boy) 
-    message2 = "perso Boy insert in persos"  
+    --message2 = "perso Boy insert in persos"  
     Pink = perso.newPerso("Pink", 140, 100, pinkie)
     Pink.dir = 0.5
     Pink.speed = 0.7
     table.insert(persos, Pink) 
     Green = perso.newPerso("Green", 200, 100, green)
     Green.dir = 1 --2
-    Green.speed = 0.9
+    Green.speed = 0.2
     table.insert(persos, Green)
     Cask = perso.newPerso("Cask", 220, 250, cask)
     Cask.dir = 0.5 --3
-    Cask.speed = 0.9
+    Cask.speed = 0.2
     table.insert(persos, Cask) 
     message2 = "perso Pink insert in persos dir:"..Pink.dir
     Red = perso.newPerso("Red", 290, 400, red)
@@ -81,13 +80,13 @@ function game.Init() --622, 250
     Red.speed = 0.2
     table.insert(persos, Red)
 
-    message2 = test
+    --message2 = test
     n = math.random(1,4)
     ToColect = persos[n]
     
-    love.graphics.print("to colect"..ToColect.name, 510, 140, 0, 1, 1)
-    love.graphics.print("to colect"..n, 510, 170, 0, 1, 1)
-    love.graphics.print("persos : "..#persos, 520, 580, 0, 2, 2)
+    --love.graphics.print("to colect"..ToColect.name, 510, 140, 0, 1, 1)
+    --love.graphics.print("to colect"..n, 510, 170, 0, 1, 1)
+    --love.graphics.print("persos : "..#persos, 520, 580, 0, 2, 2)
 end
 
 function Dist(p1, p2) -- dist au carré pour simplicité
@@ -108,7 +107,7 @@ function Colect(p)
 end
 
 
-function game.update()
+function game.Update()
     --Boy:update()
     for _, p in ipairs(persos) do
         p:update()
