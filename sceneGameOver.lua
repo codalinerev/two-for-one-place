@@ -9,7 +9,7 @@ end
 function GODraw()
     message = " GAME OVER"
     love.graphics.print(message, 50, 50, 0, 3, 3)
-    love.graphics.print("Scene Game Over", 50, 450, 0, 3, 3)    
+    love.graphics.print("SCORE :"..score, 50, 450, 0, 3, 3)    
     --Scene = "Start"
 end
 
