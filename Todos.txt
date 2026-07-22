@@ -19,6 +19,8 @@ done: scenes start, game, game over
 
 done : condition game over
 
+TODO : timer action
+
 TODO : colision between persos sfx
 
 TODO : sfx colect

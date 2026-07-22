@@ -3,7 +3,7 @@ local perso = {}
 persos = {}
 test = "Alors, ça fonctionne?"
 
-anim = require("animation")
+--anim = require("animation")
 perso.anim = anim
 maxX = 400
 maxY = 400
@@ -25,16 +25,23 @@ function perso.newPerso(name, x, y, image)
     p.hasAnim = false
     p.images = {}
     p.dir = 1
+    p.size = 1
     p.speed = 0.1
-    p.damage = 10
+    p.lastSpeed = p.speed
+    p.damage = 1
     p.state = "Move" --later: Idle, Stay, Run, Sleep, Think, Dance :) 
+    p.colect = {timer = 0, state = false}
     
     --p.currentImage = p.images[1]
     
 
 
     function p:update()
-        love.graphics.print("perso update " , 150, 200, 0, 3, 3)
+        --love.graphics.print("perso update " , 150, 200, 0, 3, 3)
+        if p.colect.state == true then
+            p.colect.timer = p.colect.timer + 0.01
+            if p.colect.timer > 1 then p.colect.state = false p.size = 1 ColectNext(p) end
+        end
         p:Move()
         -- check colision/proxi with wall
         if p.x < minX then Colision(p, "left wall") p.dir = math.pi -  p.dir
@@ -57,7 +64,7 @@ function perso.newPerso(name, x, y, image)
     end
 
     function p:draw()
-        love.graphics.draw(self.image, self.x + 30, self.y + 30)
+        love.graphics.draw(self.image, self.x, self.y, 0, p.size, p.size)
         --love.graphics.print("perso drawn - perso" , 10, 200, 0, 2, 2)
         --love.graphics.print("pos(): "..self.position.x.." "..self.position.y, 300, 500, 0, 2, 2)
         --love.graphics.print(message2, 520, 550, 0, 1, 1)
