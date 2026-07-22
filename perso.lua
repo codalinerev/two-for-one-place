@@ -2,13 +2,15 @@ local perso = {}
 
 persos = {}
 test = "Alors, ça fonctionne?"
+bruitColision = love.audio.newSource("assets/audio/plop.wav", "static")
+bruitWall = love.audio.newSource("assets/audio/pfouu.wav", "static")
 
 --anim = require("animation")
 perso.anim = anim
-maxX = 400
-maxY = 400
+maxX = 470
+maxY = 500
 minX = 20
-minY = 20
+minY = 50
 
 function perso.newPerso(name, x, y, image)
     local p = {}
@@ -44,19 +46,36 @@ function perso.newPerso(name, x, y, image)
         end
         p:Move()
         -- check colision/proxi with wall
-        if p.x < minX then Colision(p, "left wall") p.dir = math.pi -  p.dir
-            elseif p.x > maxX then Colision(p, "right wall") p.dir =  math.pi - p.dir
-            elseif p.y < minY then Colision(p, "up wall") p.dir =  p.dir - math.pi
-            elseif p.y > maxY then Colision(p, "bottom wall") p.dir = math.pi * 2 - p.dir
+        if p.x < minX then p.x = minX + 3 ColisionWall(p) p.dir = math.pi -  p.dir 
+            elseif p.x > maxX then p.x = maxX - 3 ColisionWall(p) p.dir =  math.pi - p.dir
+            elseif p.y < minY then p.y = minY + 3 ColisionWall(p) p.dir =  p.dir - math.pi
+            elseif p.y > maxY then p.y = maxY - 3 ColisionWall(p) p.dir = math.pi * 2 - p.dir
                 message2 = "perso "..p.name.." angle "..p.dir
         end
         -- check colision with other perso
         -- check colision/proxi with other perso/player
     end
 
-    function Colision(p, text)
-        message2 = "BOOM! "..p.name.." colision with "..text
+    function ColisionWall(p)
+        message2 = "BOOM! "..p.name.." colision with wall"
+        bruitWall:play()
         --p.speed = 0
+    end
+
+    function ColisionPerso(p, p1)
+        bruitColision:play()
+        love.timer.sleep(0.2)
+        dir = (p.dir - p1.dir)/2
+        p.dir = dir + math.pi
+        p1.dir = math.pi - dir
+        if p.dir == p1.dir then p.dir = p.dir + 0.5 end
+        if p.x < p1.x then p.x = p.x - 3 p1.x = p1.x + 3
+        else p.x = p.x + 3 p1.x = p1.x - 3 end
+        if p.y < p1.y then p.y = p.y - 3 p1.y = p1.y + 3
+        else p.y = p.y + 3 p1.y = p1.y - 3 end
+        message2 = "BOOM! "
+
+
     end
 
     function Dist(p1, p2) -- dist au carré pour simplicité

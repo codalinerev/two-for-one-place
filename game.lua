@@ -9,7 +9,8 @@ green = love.graphics.newImage("assets/graphics/green.png")
 pinkie = love.graphics.newImage("assets/graphics/pinkie.png")
 red = love.graphics.newImage("assets/graphics/redrect.png")
 imageBoy = love.graphics.newImage("assets/graphics/boy1.png")
-bruitColect = love.audio.newSource("assets/audio/pfouu.wav", "static")
+bruitColect = love.audio.newSource("assets/audio/collect.mp3", "static")
+
 
 function game.GUIdraw()
     love.graphics.setColor(0.2, 0.2, 0.1)
@@ -34,7 +35,9 @@ function game.GUIdraw()
     love.graphics.rectangle("line", 20, 50, 460, 480)
     --love.graphics.print("next to colect:  "..ToColect.name, 510, 140, 0, 1, 1)
     love.graphics.print("to colect: "..n, 510, 170, 0, 1, 1)
-    if isColecting then love.graphics.draw(ToColect.image, 620, 250, 0, 3, 3) end
+    if isColecting then love.graphics.draw(ToColect.image, 620, 250, 0, 3, 3) 
+        love.graphics.print("you got it!", 520, 200, 0, 3, 3)
+    end
     --love.graphics.setColor(0.1, 1, 1)
 
 
@@ -107,8 +110,8 @@ function Colect(p)
 end
 
 function ColectNext(p)
-    p.x = 30
-    p.y = 30
+    p.x = 130
+    p.y = 150
     p.speed = p.lastSpeed + 0.2
     p.size = 1
     n = math.random(1,4)
@@ -123,13 +126,13 @@ function game.Update()
         for _, p in ipairs(persos) do
             p:update()
             if Dist(p, Boy) < 16 then 
-                Colision(p, " player")
+                --ColisionPerso(p, Boy)
                 if p.name == ToColect.name then isColecting = true Colect(p)
                 else pdv = pdv - p.damage end
             end
             for _, p1 in ipairs (persos) do
                 if p.name == p1.name then a = "ddd"
-                elseif Dist(p, p1) < 900 then Colision (p, " perso "..p1.name)
+                elseif Dist(p, p1) < 500 then ColisionPerso (p, p1)
                 end
             end
         end
