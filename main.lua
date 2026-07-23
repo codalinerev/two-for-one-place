@@ -50,7 +50,7 @@ function love.draw()
     else GODraw()
     end
 
-    love.graphics.print(mptext, 515, 385, 0, 1, 1)
+    --love.graphics.print(mptext, 515, 385, 0, 1, 1)
 
 end
 
