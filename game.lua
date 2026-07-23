@@ -22,7 +22,7 @@ function game.GUIdraw()
     love.graphics.setColor(0.2, 0.6, 0.6)
     love.graphics.rectangle("fill", 620, 250, 100, 100)
     love.graphics.print(message2, 180, 20, 0, 1, 1)
-    love.graphics.print("get this", 520, 200, 0, 3, 3)
+    
 
     love.graphics.draw(pinkie, 520, 250, 0, 3, 3)
     
@@ -37,6 +37,7 @@ function game.GUIdraw()
     love.graphics.print("to colect: "..n, 510, 170, 0, 1, 1)
     if isColecting then love.graphics.draw(ToColect.image, 620, 250, 0, 3, 3) 
         love.graphics.print("you got it!", 520, 200, 0, 3, 3)
+    else love.graphics.print("get this", 520, 200, 0, 3, 3)
     end
     --love.graphics.setColor(0.1, 1, 1)
 
@@ -141,7 +142,7 @@ function game.Update()
         love.graphics.print(Boy.x.." , "..Boy.y, 50, 250, 0, 1, 1)
         updateBoy()
         Boy:Move()
-    else colectingTimer = colectingTimer + 0.001
+    else colectingTimer = colectingTimer + 0.005
         if colectingTimer > 1 then isColecting = false colectingTimer = 0 ColectNext(ToColect) end
     end
     --love.graphics.print("colecting", 500, 10, 0, 1, 1)
