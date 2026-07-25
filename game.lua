@@ -64,6 +64,8 @@ function game.Init() --622, 250
     Pink = perso.newPerso("Pink", 140, 100, pinkie)
     Pink.dir = 0.5
     Pink.speed = 0.7
+    Pink.timer = 3
+    Pink.action = "sneeze"
     table.insert(persos, Pink) 
     Green = perso.newPerso("Green", 200, 100, green)
     Green.dir = 1 --2

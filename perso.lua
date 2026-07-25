@@ -4,6 +4,8 @@ persos = {}
 test = "Alors, ça fonctionne?"
 bruitColision = love.audio.newSource("assets/audio/plop.wav", "static")
 bruitWall = love.audio.newSource("assets/audio/pfouu.wav", "static")
+bruitSneeze = love.audio.newSource("assets/audio/explosion.MP3", "static")
+delta = love.timer.getDelta()
 
 --anim = require("animation")
 perso.anim = anim
@@ -31,8 +33,11 @@ function perso.newPerso(name, x, y, image)
     p.speed = 0.1
     p.lastSpeed = p.speed
     p.damage = 1
+    p.timer = 3
+    p.thisTime = 0
     p.state = "Move" --later: Idle, Stay, Run, Sleep, Think, Dance :) 
     p.colect = {timer = 0, state = false}
+    p.action = "rien"
     
     --p.currentImage = p.images[1]
     
@@ -44,20 +49,22 @@ function perso.newPerso(name, x, y, image)
             p.colect.timer = p.colect.timer + 0.01
             if p.colect.timer > 1 then p.colect.state = false p.size = 1 ColectNext(p) end
         end
+        if p.action == "sneeze" then Sneeze(p) end
         p:Move()
         -- check colision/proxi with wall
         if p.x < minX then p.x = minX + 3 ColisionWall(p) p.dir = math.pi -  p.dir 
             elseif p.x > maxX then p.x = maxX - 3 ColisionWall(p) p.dir =  math.pi - p.dir
             elseif p.y < minY then p.y = minY + 3 ColisionWall(p) p.dir =  p.dir - math.pi
             elseif p.y > maxY then p.y = maxY - 3 ColisionWall(p) p.dir = math.pi * 2 - p.dir
-                message2 = "perso "..p.name.." angle "..p.dir
+                --message2 = "perso "..p.name.." angle "..p.dir
         end
+        p.thisTime = p.thisTime + 0.005
         -- check colision with other perso
         -- check colision/proxi with other perso/player
     end
 
     function ColisionWall(p)
-        message2 = "BOOM! "..p.name.." colision with wall"
+        --message2 = "BOOM! "..p.name.." colision with wall"
         bruitWall:play()
         --p.speed = 0
     end
@@ -73,10 +80,30 @@ function perso.newPerso(name, x, y, image)
         else p.x = p.x + 3 p1.x = p1.x - 3 end
         if p.y < p1.y then p.y = p.y - 3 p1.y = p1.y + 3
         else p.y = p.y + 3 p1.y = p1.y - 3 end
-        message2 = "BOOM! "
+        --message2 = "BOOM! "
 
 
     end
+
+    function Action(p)
+    end
+
+    function Sneeze(p)
+        if p.thisTime < 1 then if p.speed == p.lastSpeed then p.size = 3 bruit = false p.speed = p.speed * 5 
+            if bruit == false then bruitSneeze:play() bruit = true end end
+        elseif p.thisTime < 2 then
+            p.size = 1 
+            p.speed = p.lastSpeed * 5 
+        elseif p.thisTime > p.timer then 
+            p.thisTime = 0
+            p.speed = p.lastSpeed
+            p.size = 1 
+            bruit = false --reinit
+        end 
+        message2 = p.size
+ 
+    end
+
 
     function Dist(p1, p2) -- dist au carré pour simplicité
         return (p1.x - p2.x) * (p1.x - p2.x) + (p1.y - p2.y) * (p1.y - p2.y)
