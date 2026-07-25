@@ -48,13 +48,14 @@ end
 
 function game.Init() --622, 250
     colected = 0
+    shuffled = false
     dx , dy = 0, 0
     a = ""
     score = 0
     ToColect = {}
     isColecting = false
     colectingTimer = 0
-    pdv = 100
+    pdv = 50
     persos = {}
  -- create 4 persos
     Boy = perso.newPerso("Boy", 200, 200, imageBoy)
@@ -107,20 +108,32 @@ function Colect(p)
     --p.colect.timer = 0
     --love.graphics.draw(p.image, p.x, p.y, 0, 4, 4)
     love.graphics.draw(p.image, 620, 250, 0, 2, 2)
+    
     --love.graphics.setColor(1, 1, 1)
     --love.timer.sleep(1)
     
+end
+function Shuffle(p, p1)
+    image = p.image
+    p.image = p1.image
+    p1.image = image
+    message2 = "shuffled"
+
 end
 
 function ColectNext(p)
     p.x = 130
     p.y = 150
-    p.speed = p.lastSpeed + 0.2
+    if p.speed < 3 then p.speed = p.lastSpeed + 0.2 
+    else p.speed = 0.5 end
     p.size = 1
     n = math.random(1,4)
     ToColect = persos[n]
-    message2 = "next to colect: "..ToColect.name
+    --message2 = "next to colect: "..ToColect.name
     isColecting = false
+    if colected % 10 == 3 and shuffled == false then shuffled = true Shuffle(Pink, Cask) end
+    if colected % 10 == 4 then shuffled = false end
+    --shuffled = false -- score modified
 end
 
 
@@ -131,7 +144,9 @@ function game.Update()
             if Dist(p, Boy) < 16 then 
                 --ColisionPerso(p, Boy)
                 if p.name == ToColect.name then isColecting = true Colect(p)
-                else pdv = pdv - p.damage end
+                else pdv = pdv - p.damage 
+                    ColisionPlayerPerso(p, Boy)
+                end
             end
             for _, p1 in ipairs (persos) do
                 if p.name == p1.name then a = "ddd"
@@ -147,6 +162,7 @@ function game.Update()
     else colectingTimer = colectingTimer + 0.005
         if colectingTimer > 1 then isColecting = false colectingTimer = 0 ColectNext(ToColect) end
     end
+    
     --love.graphics.print("colecting", 500, 10, 0, 1, 1)
 end
 

@@ -3,7 +3,7 @@ local perso = {}
 persos = {}
 test = "Alors, ça fonctionne?"
 bruitColision = love.audio.newSource("assets/audio/plop.wav", "static")
-bruitWall = love.audio.newSource("assets/audio/pfouu.wav", "static")
+bruitWall = love.audio.newSource("assets/audio/bruitCaisse1.wav", "static")
 bruitSneeze = love.audio.newSource("assets/audio/explosion.MP3", "static")
 delta = love.timer.getDelta()
 
@@ -33,7 +33,7 @@ function perso.newPerso(name, x, y, image)
     p.speed = 0.1
     p.lastSpeed = p.speed
     p.damage = 1
-    p.timer = 3
+    p.timer = 7
     p.thisTime = 0
     p.state = "Move" --later: Idle, Stay, Run, Sleep, Think, Dance :) 
     p.colect = {timer = 0, state = false}
@@ -66,7 +66,7 @@ function perso.newPerso(name, x, y, image)
     function ColisionWall(p)
         --message2 = "BOOM! "..p.name.." colision with wall"
         bruitWall:play()
-        --p.speed = 0
+        if p.speed > 0.2 then p.speed = p.speed - 0.2 end
     end
 
     function ColisionPerso(p, p1)
@@ -80,27 +80,41 @@ function perso.newPerso(name, x, y, image)
         else p.x = p.x + 3 p1.x = p1.x - 3 end
         if p.y < p1.y then p.y = p.y - 3 p1.y = p1.y + 3
         else p.y = p.y + 3 p1.y = p1.y - 3 end
+        if p.speed > 0.2 then p.speed = p.speed - 0.2 end
+        if p1.speed > 0.2 then p1.speed = p1.speed - 0.2 end
         --message2 = "BOOM! "
+    end
 
-
+    function ColisionPlayerPerso(p, p1)
+        bruitColision:play()
+        love.timer.sleep(0.2)
+        dir = (p.x - p1.x)/(p.y - p1.y)
+        p.dir = dir + math.pi/3
+        --p1.dir = math.pi - dir
+        --if p.dir == p1.dir then p.dir = p.dir + 0.5 end
+        if p.x < p1.x then p.x = p.x - 3 p1.x = p1.x + 3
+        else p.x = p.x + 3 p1.x = p1.x - 3 end
+        if p.y < p1.y then p.y = p.y - 3 p1.y = p1.y + 3
+        else p.y = p.y + 3 p1.y = p1.y - 3 end
+        if p.speed > 0.2 then p.speed = p.speed - 0.2 end
     end
 
     function Action(p)
     end
 
     function Sneeze(p)
-        if p.thisTime < 1 then if p.speed == p.lastSpeed then p.size = 3 bruit = false p.speed = p.speed * 5 
+        if p.thisTime < 1 then if p.speed == p.lastSpeed then p.size = 3 bruit = false p.speed = 5 
             if bruit == false then bruitSneeze:play() bruit = true end end
         elseif p.thisTime < 2 then
             p.size = 1 
-            p.speed = p.lastSpeed * 5 
-        elseif p.thisTime > p.timer then 
+            p.speed = 5 
+        elseif p.thisTime > 10 then 
             p.thisTime = 0
             p.speed = p.lastSpeed
             p.size = 1 
             bruit = false --reinit
         end 
-        message2 = p.size
+        --message2 = p.size
  
     end
 

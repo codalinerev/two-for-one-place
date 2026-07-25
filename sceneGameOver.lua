@@ -3,7 +3,7 @@ sceneGameOver = {}
 
 function GOInit()
     message = " GAME OVER"
-    message2 = "press p to play or x for exit"
+    
     GOTimer = 0
     cask = love.graphics.newImage("assets/graphics/cask.png")
     clearblue = love.graphics.newImage("assets/graphics/clearblue.png")
@@ -19,7 +19,7 @@ function GODraw()
     love.graphics.setColor(1, 1, 1, 1)
 
     love.graphics.print(message, 150, 150, 0, 3, 3)
-    love.graphics.print("SCORE : "..score, 200, 450, 0, 2, 2)
+    love.graphics.print("SCORE : "..colected, 200, 450, 0, 2, 2)
     love.graphics.draw(pinkie, 600, 100, 0, 2, 2)
     love.graphics.draw(cask, 650, 200, 0, 2, 2)
     love.graphics.draw(green, 600, 300, 0, 2, 2)
@@ -30,6 +30,7 @@ function GODraw()
 end
 
 function GOUpdate()
+    message2 = "press p to play or x for exit"
     GOTimer = GOTimer + 0.005
     if GOTimer > 3 then Scene = "Restart" persos = nil end
 
