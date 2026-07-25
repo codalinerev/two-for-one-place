@@ -131,8 +131,8 @@ function ColectNext(p)
     ToColect = persos[n]
     --message2 = "next to colect: "..ToColect.name
     isColecting = false
-    if colected % 10 == 3 and shuffled == false then shuffled = true Shuffle(Pink, Cask) end
-    if colected % 10 == 4 then shuffled = false end
+    if colected % 10 == 5 and shuffled == false then shuffled = true Shuffle(Pink, Cask) end
+    if colected % 10 == 6 then shuffled = false end
     --shuffled = false -- score modified
 end
 
@@ -167,10 +167,10 @@ function game.Update()
 end
 
 function updateBoy()
-    if love.keyboard.isDown("up") then Boy.y = Boy.y - 1 end
-    if love.keyboard.isDown("down") then Boy.y = Boy.y + 1 end
-    if love.keyboard.isDown("left") then Boy.x = Boy.x - 1 end
-    if love.keyboard.isDown("right") then Boy.x = Boy.x + 1 end
+    if love.keyboard.isDown("up") then if Boy.y > 40 then Boy.y = Boy.y - 1 end  end-- minX, minY, maxX, maxY personnalised
+    if love.keyboard.isDown("down") then if Boy.y < 500 then Boy.y = Boy.y + 1 end end
+    if love.keyboard.isDown("left") then if Boy.x > 15 then Boy.x = Boy.x - 1 end end
+    if love.keyboard.isDown("right") then if Boy.x < 470 then Boy.x = Boy.x + 1 end end
 end
 
 function game.draw()    

@@ -70,6 +70,11 @@ function perso.newPerso(name, x, y, image)
     end
 
     function ColisionPerso(p, p1)
+        if p == Pink then p.speed = 0.5 p1.speed = p1.speed + 0.3
+        elseif p1 == Pink then p1.speed = 0.5 p.speed = p.speed + 0.3 end
+        if p1.speed > 3 then p1.speed = 3 end
+        if p.speed > 3 then p.speed = 3 end
+
         bruitColision:play()
         love.timer.sleep(0.2)
         dir = (p.dir - p1.dir)/2
