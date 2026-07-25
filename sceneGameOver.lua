@@ -30,7 +30,7 @@ function GODraw()
 end
 
 function GOUpdate()
-    message2 = "press p to play or x for exit"
+    message2 = "press p to play"
     GOTimer = GOTimer + 0.005
     if GOTimer > 3 then Scene = "Restart" persos = nil end
 

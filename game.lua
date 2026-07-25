@@ -76,7 +76,7 @@ function game.Init() --622, 250
     Cask.dir = 0.5 --3
     Cask.speed = 0.2
     table.insert(persos, Cask) 
-    message2 = "perso Pink insert in persos dir:"..Pink.dir
+    --message2 = "perso Pink insert in persos dir:"..Pink.dir
     Red = perso.newPerso("Red", 290, 400, red)
     Red.dir = 0.9
     Red.speed = 0.2
